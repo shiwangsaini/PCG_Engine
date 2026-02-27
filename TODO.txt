@@ -1,0 +1,29 @@
+// TODO:
+
+must add
+
+src/core/ :
+	Grid.h
+    Tile.h
+    Dungeon.h
+    Random.h
+
+src/generation/ :
+    DungeonGenerator.h
+    BSPGenerator.cpp
+    CellularAutomata.cpp
+    RoomConnector.cpp
+
+src/rendering/ :
+    Renderer2D.h
+    TileRenderer.cpp
+    Camera2D.cpp
+
+src/debug/ :
+    DebugOverlay.cpp
+    Inspector.cpp
+
+
+helper should be in
+src/utils : 
+    ex. logging, file info etc

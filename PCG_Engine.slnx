@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PenWen.vcxproj" Id="d9db1c63-1d39-4d01-bd7f-21a60974ed28" />
+</Solution>
