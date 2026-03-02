@@ -155,9 +155,6 @@
     <ClInclude Include="dependecies\glew\include\GL\glew.h" />
     <ClInclude Include="dependecies\glew\include\GL\glxew.h" />
     <ClInclude Include="dependecies\glew\include\GL\wglew.h" />
-    <ClInclude Include="dependecies\glfw\include\GLFW\glfw3.h" />
-    <ClInclude Include="dependecies\glfw\include\GLFW\glfw3native.h" />
-    <ClInclude Include="dependecies\glfw\include\GLFW\stb_image.h" />
     <ClInclude Include="dependecies\imgui\backends\imgui_impl_glfw.h" />
     <ClInclude Include="dependecies\imgui\backends\imgui_impl_opengl3.h" />
     <ClInclude Include="dependecies\imgui\backends\imgui_impl_opengl3_loader.h" />
@@ -176,6 +173,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="PCG_Engine.slnx" />
+    <None Include="src\rendering\shaderFiles\fragment.shader" />
+    <None Include="src\rendering\shaderFiles\vertex.shader" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

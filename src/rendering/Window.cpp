@@ -6,6 +6,7 @@
 
 #include "shaders.h"
 
+
 Window::Window()
 {
     if (!init()) {
@@ -28,14 +29,14 @@ bool Window::init()
     if (!glfwInit())
         return false;
 
-    window = glfwCreateWindow(1260, 720, "PCG_Engine", NULL, NULL);
-    if (!window)
+    m_window = glfwCreateWindow(1260, 720, "PCG_Engine", NULL, NULL);
+    if (!m_window)
     {
         glfwTerminate();
         return false;
     }
 
-    glfwMakeContextCurrent(window);
+    glfwMakeContextCurrent(m_window);
 
     // Setup Dear ImGui context
     IMGUI_CHECKVERSION();
@@ -46,7 +47,7 @@ bool Window::init()
     //io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;         // IF using Docking Branch
 
     // Setup Platform/Renderer backends
-    ImGui_ImplGlfw_InitForOpenGL(window, true);          // Second param install_callback=true will install GLFW callbacks and chain to existing ones.
+    ImGui_ImplGlfw_InitForOpenGL(m_window, true);          // Second param install_callback=true will install GLFW callbacks and chain to existing ones.
     ImGui_ImplOpenGL3_Init();
 
     if (!gladLoadGL(glfwGetProcAddress)) {
@@ -70,28 +71,14 @@ bool Window::init()
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, 0);
 
-    std::string vertex =
-        "#version 330 core\n"
-        "\n"
-        "layout(location = 0) in vec4 position;\n"
-        "void main()\n"
-        "{\n"
-        "   gl_Position = position;\n"
-        "}\n";
+    std::string vertex = "src/rendering/shaderFiles/vertex.shader";
+    std::string fragment = "src/rendering/shaderFiles/fragment.shader";
 
-    std::string fragment =
-        "#version 330 core\n"
-        "\n"
-        "layout(location = 0) out vec4 color;\n"
-        "void main()\n"
-        "{\n"
-        "   color = vec4(1.0,0.0,0.0,1.0);\n"
-        "}\n";
+    Shader shader(vertex, fragment);
 
-    unsigned int shader = CreateShader(vertex, fragment);
-    glUseProgram(shader);
+	shader.Bind();
 
-    while (!glfwWindowShouldClose(window))
+    while (!glfwWindowShouldClose(m_window))
     {
         glfwPollEvents();
         // (Your code calls glfwPollEvents())
@@ -106,7 +93,7 @@ bool Window::init()
 
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
-        glfwSwapBuffers(window);
+        glfwSwapBuffers(m_window);
         // Rendering
 // (Your code clears your framebuffer, renders your other stuff etc.)
         ImGui::Render();
@@ -114,5 +101,6 @@ bool Window::init()
          //(Your code calls glfwSwapBuffers() etc.)
     }
 
+	shader.Unbind();
     return true;
 }
