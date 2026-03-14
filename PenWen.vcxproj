@@ -78,7 +78,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src;$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glm;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -96,7 +96,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src;$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glm;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -112,7 +112,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src;$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glm;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -130,7 +130,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)src;$(SolutionDir)dependecies\imgui\backends;$(SolutionDir)dependecies\imgui;$(SolutionDir)dependecies\glad\src;$(SolutionDir)dependecies\glad\include;$(SolutionDir)dependecies\glm;$(SolutionDir)dependecies\glfw\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -140,6 +140,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="dependecies\glad\src\gl.c" />
     <ClCompile Include="dependecies\imgui\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="dependecies\imgui\backends\imgui_impl_opengl3.cpp" />
     <ClCompile Include="dependecies\imgui\imgui.cpp" />
@@ -147,10 +148,18 @@
     <ClCompile Include="dependecies\imgui\imgui_draw.cpp" />
     <ClCompile Include="dependecies\imgui\imgui_tables.cpp" />
     <ClCompile Include="dependecies\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="src\core\BSPNode.cpp" />
+    <ClCompile Include="src\core\Dungeon.cpp" />
+    <ClCompile Include="src\core\Map.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\rendering\renderer.cpp" />
+    <ClCompile Include="src\rendering\shaders.cpp" />
+    <ClCompile Include="src\rendering\UI.cpp" />
     <ClCompile Include="src\rendering\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="dependecies\glad\include\glad\gl.h" />
+    <ClInclude Include="dependecies\glad\include\KHR\khrplatform.h" />
     <ClInclude Include="dependecies\glew\include\GL\eglew.h" />
     <ClInclude Include="dependecies\glew\include\GL\glew.h" />
     <ClInclude Include="dependecies\glew\include\GL\glxew.h" />
@@ -164,6 +173,13 @@
     <ClInclude Include="dependecies\imgui\imstb_rectpack.h" />
     <ClInclude Include="dependecies\imgui\imstb_textedit.h" />
     <ClInclude Include="dependecies\imgui\imstb_truetype.h" />
+    <ClInclude Include="src\core\BSPNode.h" />
+    <ClInclude Include="src\core\Dungeon.h" />
+    <ClInclude Include="src\core\Map.h" />
+    <ClInclude Include="src\core\Room.h" />
+    <ClInclude Include="src\core\Tile.h" />
+    <ClInclude Include="src\rendering\renderer.h" />
+    <ClInclude Include="src\rendering\UI.h" />
     <ClInclude Include="src\rendering\Window.h" />
     <ClInclude Include="src\rendering\shaders.h" />
   </ItemGroup>

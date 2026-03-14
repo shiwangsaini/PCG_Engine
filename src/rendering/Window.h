@@ -4,19 +4,18 @@
 
 #pragma once
 
-#include <glad/gl.h>
-#include <GLFW/glfw3.h>
-
+#include "renderer.h"
 
 class Window
 {
 public:
-    Window();
+    Window(uint16_t width, uint16_t height);
     ~Window();
 
 private:
 
-    bool init();
+    bool init(const uint16_t width, const uint16_t height);
 
     GLFWwindow* m_window;
+	UI m_ui;
 };

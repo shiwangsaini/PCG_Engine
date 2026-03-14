@@ -1,8 +1,8 @@
-#include "rendering/Window.h"
+#include "rendering/window.h"
 
 int main()
 {
-	Window run;
+	Window run(1280, 720);
 
 	return 0;
 }
