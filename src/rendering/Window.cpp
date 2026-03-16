@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+
+
 Window::Window(uint16_t width, uint16_t height)
 {
     if (!init(width, height)) {
@@ -38,7 +40,7 @@ bool Window::init(const uint16_t width, const uint16_t height)
 	m_ui.init(m_window);
 
 	Renderer renderer(m_window,width, height);
-	Dungeon dungeon(200, 200, 5);
+	Dungeon dungeon(200, 200);
 
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     while (!glfwWindowShouldClose(m_window))
@@ -56,3 +58,4 @@ bool Window::init(const uint16_t width, const uint16_t height)
 
     return true;
 }
+

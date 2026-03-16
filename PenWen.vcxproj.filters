@@ -144,7 +144,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="PCG_Engine.slnx" />
-    <None Include="src\rendering\shaderFiles\fragment.shader" />
     <None Include="src\rendering\shaderFiles\vertex.shader" />
+    <None Include="src\rendering\shaderFiles\fragment.shader">
+      <Filter>Source Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

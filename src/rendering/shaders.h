@@ -24,6 +24,10 @@ public:
 	void setVec3(const std::string& name, const glm::vec3& value);
 	void setFloat(const std::string& name, float value);
 
+	void setTileColor(const std::string& name, const int tileCode);
+
+	int getUniformLocation(const std::string& name) const;
+
 private:
 	unsigned int m_RendererID;
 

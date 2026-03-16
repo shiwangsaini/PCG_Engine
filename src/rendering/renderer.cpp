@@ -2,6 +2,7 @@
 
 #include "core/Tile.h"
 
+
 /*
 * Renderer class handles rendering of the dungeon. It sets up the shader, projection matrix, and vertex data for rendering tiles.
 */
@@ -77,6 +78,9 @@ void Renderer::draw(Dungeon& dungeon)
     ImGui::SliderFloat("Tile Size", &dungeon.m_tilesize, 0.0f, 8.0f);
     ImGui::SliderInt("Width", &dungeon.m_width, 10, 200);
     ImGui::SliderInt("Height", &dungeon.m_height, 10, 200);
+    
+ 
+    ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / ImGui::GetIO().Framerate, ImGui::GetIO().Framerate);
 
     int seed = 0;
     ImGui::InputInt("Seed", &seed);
@@ -92,6 +96,10 @@ void Renderer::draw(Dungeon& dungeon)
         else
             generate = true;
     }
+    if (ImGui::Button("Re-Generate Dungeon")) {
+        dungeon = Dungeon(150, 150);
+    }
+    
 
     for (int y = 0; y < dungeon.m_map.m_height && generate; y++)
     {
@@ -101,14 +109,7 @@ void Renderer::draw(Dungeon& dungeon)
 
             //std::cout << "Tile at (" << x << ", " << y << "): " << int(tile) << std::endl;
 
-            if (tile == Tile::Wall)
-                shader.setVec3("u_Color", glm::vec3(0.3f));
-            else  if (tile == Tile::Empty)
-                shader.setVec3("u_Color", glm::vec3(0.8f, 0.5f, 0.3f));
-            else if (tile == Tile::Floor)
-                shader.setVec3("u_Color", glm::vec3(0.8f, 0.8f, 0.8f));
-            else if (tile == Tile::Hall)
-                shader.setVec3("u_Color", glm::vec3(0.5f, 0.5f, 0.5f));
+			shader.setTileColor("u_TileCode", int(tile)); // set the tile color based on the tile type
 
 			shader.setVec2("u_TilePos", glm::vec2(x, y));
 
@@ -116,3 +117,4 @@ void Renderer::draw(Dungeon& dungeon)
         }
     }
 }
+

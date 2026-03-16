@@ -4,10 +4,11 @@
 #include <iostream>
 #include "BSPNode.h"
 
-Dungeon::Dungeon(const int width, const int height, const uint16_t depth) : m_width(width), m_height(height)
+Dungeon::Dungeon(const int width, const int height) : m_width(width), m_height(height)
 {
+	srand(static_cast<unsigned>(time(nullptr)));
 	m_map = Map(width, height);
-	m_map.generate(depth);
+	m_map.generate(10);
 }
 
 Tile Dungeon::get(int x, int y) const
@@ -17,6 +18,6 @@ Tile Dungeon::get(int x, int y) const
 }
 
 
-void Dungeon::set(int x, int y, Tile tile) {
-	m_tiles[y * m_width + x] = tile;
-}
+//void Dungeon::set(int x, int y, Tile tile) {
+//	m_tiles[y * m_width + x] = tile;
+//}

@@ -12,21 +12,29 @@ public:
     // The dungeon grid — stored on heap so any size works
     std::vector<std::vector<Tile>> grid;
 
-    BSPNode root;               // The root BSP node covering the whole map
+    // The root BSP node covering the whole map
+    BSPNode root;
 	int m_width;
 	int m_height;
 
     // Constructor — fill grid with walls, set up root node
     Map(int w, int h);
 
-    void generate(int depth = 5);   //  generate() — Run BSP in 4 simple steps
-    void print() const;             //  print() — Show the dungeon in the console
+    //  generate() — Run BSP in 4 simple steps
+    void generate(int depth = 5);
+
+    //  print() — Show the dungeon in the console
+    void print() const;
 
 private:
-    
-    void splitNode(BSPNode* node, int depth);       //  splitNode() — Recursively split until depth reaches 0
-    void carveRooms(BSPNode* node);                 //  carveRooms() — Paint '.' floor tiles onto the grid
-    void connectRooms(BSPNode* node);               //  connectRooms() — Draw corridors between sibling rooms
-    void carveCorridor(int x1, int y1, int x2, int y2); //  carveCorridor() — Draw an L-shaped path between 2 
+
+    //  splitNode() — Recursively split until depth reaches 0
+    void splitNode(BSPNode* node, int depth);
+    //  carveRooms() — Paint '.' floor tiles onto the grid
+    void carveRooms(BSPNode* node);
+    //  connectRooms() — Draw corridors between sibling rooms
+    void connectRooms(BSPNode* node);
+    //  carveCorridor() — Draw an L-shaped path between 2 
+    void carveCorridor(int x1, int y1, int x2, int y2);
     
 };

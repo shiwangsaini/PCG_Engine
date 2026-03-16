@@ -23,35 +23,36 @@ void Shader::Unbind() const
 // set uniform 1f takes in the name of the uniform and the value, and sets the uniform in the shader program.
 void Shader::setUniformMat4(const std::string& name, glm::mat4& value)
 {
-    int location = glGetUniformLocation(m_RendererID, name.c_str()); // get the location of the uniform in the shader program
-    if (location == -1)
-        std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
-
-    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value)); // set the uniform value in the shader program
+    glUniformMatrix4fv(getUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value)); // set the uniform value in the shader program
 }
 
 void Shader::setVec2(const std::string& name, const glm::vec2& value)
 {
-    int location = glGetUniformLocation(m_RendererID, name.c_str()); // get the location of the uniform in the shader program
-    if (location == -1)
-        std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
-	glUniform2f(location, value.x, value.y); // set the uniform value in the shader program
+	glUniform2f(getUniformLocation(name), value.x, value.y); // set the uniform value in the shader program
 }
 
 void Shader::setVec3(const std::string& name, const glm::vec3& value)
 {
-    int location = glGetUniformLocation(m_RendererID, name.c_str()); // get the location of the uniform in the shader program
-    if (location == -1)
-        std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
-	glUniform3f(location, value.x, value.y, value.z); // set the uniform value in the shader program
+	glUniform3f(getUniformLocation(name), value.x, value.y, value.z); // set the uniform value in the shader program
 }
 
 void Shader::setFloat(const std::string& name, float value)
 {
+	glUniform1f(getUniformLocation(name), value); // set the uniform value in the shader program
+}
+
+void Shader::setTileColor(const std::string& name, int tileCode)
+{
+    glUniform1i(getUniformLocation(name), tileCode);
+}
+
+// get uniform location takes in the name of the uniform and returns the location of the uniform in the shader program.
+int Shader::getUniformLocation(const std::string& name) const
+{
     int location = glGetUniformLocation(m_RendererID, name.c_str()); // get the location of the uniform in the shader program
     if (location == -1)
-        std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
-	glUniform1f(location, value); // set the uniform value in the shader program
+		std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
+	else return location;
 }
 
 /*

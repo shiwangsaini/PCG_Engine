@@ -8,19 +8,22 @@
 class Dungeon {
 public:
     Dungeon() {}
-    Dungeon(const int width, const int height, const uint16_t depth);
+    Dungeon(const int width, const int height);
 
     Tile get(int x, int y) const;
-    void set(int x, int y, Tile tile);
+    //void set(int x, int y, Tile tile);
 
 	int getWidth() const { return m_width; }
 	int getHeight() const { return m_height; }
 
-    float m_tilesize = 2.0;
+    void regenerate() {
+        m_map.generate(10);
+	}
+
+    float m_tilesize = 5.0;
     int m_width;
     int m_height;
     Map m_map = {m_width, m_height};
 
 private:
-    std::vector<Tile> m_tiles;
 };

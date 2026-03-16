@@ -13,13 +13,13 @@ bool BSPNode::split()
     if (h > w) horizontal = true;   // tall  → cut top/bottom
 
     // How big can the first half be?
-    int maxSplit = (horizontal ? h : w) - m_minSize;
+    int maxSplit = (horizontal ? h : w) - MIN_SIZE;
 
     // Too small to split?
-    if (maxSplit <= m_minSize) return false;
+    if (maxSplit <= MIN_SIZE) return false;
 
     // Pick a random split point
-    int splitAt = m_minSize + rand() % (maxSplit - m_minSize + 1);
+    int splitAt = MIN_SIZE + rand() % (maxSplit - MIN_SIZE + 1);
 
     // Create two children based on split direction
     if (horizontal) {
@@ -45,8 +45,8 @@ void BSPNode::placeRooms()
     }
 
     // Pick random room size (must fit inside this partition)
-    int rw = m_minRoom+ rand() % (w - m_minRoom - 1);
-    int rh = m_minRoom + rand() % (h - m_minRoom - 1);
+    int rw = MIN_ROOM + rand() % (w - MIN_ROOM - 1);
+    int rh = MIN_ROOM + rand() % (h - MIN_ROOM - 1);
 
     // Pick random position with 1-tile padding
     int rx = x + 1 + rand() % (w - rw - 1);

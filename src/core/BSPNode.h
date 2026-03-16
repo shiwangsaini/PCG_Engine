@@ -3,6 +3,10 @@
 #include <cstdlib>   // for rand()
 #include "Room.h"
 
+// Minimum sizes — tweak these to change dungeon feel
+const int MIN_SIZE = 20;   // Smallest a partition can be
+const int MIN_ROOM = 5;   // Smallest a room can be
+
 //  BSPNode — One partition of the dungeon map
 //
 //  Each node is a rectangle that can either:
@@ -13,10 +17,6 @@ struct BSPNode {
     // The region this node covers
     int x, y, w, h;
 
-    // Minimum sizes — tweak these to change dungeon feel
-    int m_minSize = 50;   // Smallest a partition can be
-    int m_minRoom = 5;   // Smallest a room can be
-
     // The room inside this node (only used if leaf)
     Room room;
     bool hasRoom = false;
@@ -26,14 +26,15 @@ struct BSPNode {
     std::unique_ptr<BSPNode> right;
 
     // Constructor
-    BSPNode(int x, int y, int w, int h, int minSize, int minRoom) : x(x), y(y), w(w), h(h), m_minSize(minSize), m_minRoom(minRoom) {}
+    BSPNode(int x, int y, int w, int h) : x(x), y(y), w(w), h(h) {}
 
     // Is this a leaf? (no children = not split yet)
-    bool isLeaf() const { return left == nullptr && right == nullptr; } 
+    bool isLeaf() const { return left == nullptr && right == nullptr; }
 
     //  split() — Divide this node into two children
     //  Returns true if split worked, false if too small
     bool split();
-    void placeRooms();      //  placeRooms() — Put a random room inside each leaf node
+    //  placeRooms() — Put a random room inside each leaf node
+    void placeRooms();
     BSPNode* getRoom();
 };

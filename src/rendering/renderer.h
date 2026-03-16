@@ -22,16 +22,17 @@ public:
 
 	glm::mat4 m_projection;
 
-
 private:
 	int m_width;
 	int m_height;
 	float offsetX;
 	float offsetY;
 
+
     unsigned int vao;
 
     bool generate = false;
+    bool reGenerate = false;
 
     Shader shader;
 };
