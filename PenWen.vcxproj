@@ -151,6 +151,7 @@
     <ClCompile Include="src\core\BSPNode.cpp" />
     <ClCompile Include="src\core\Dungeon.cpp" />
     <ClCompile Include="src\core\Map.cpp" />
+    <ClCompile Include="src\headers\Camera.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\rendering\renderer.cpp" />
     <ClCompile Include="src\rendering\shaders.cpp" />
@@ -178,6 +179,7 @@
     <ClInclude Include="src\core\Map.h" />
     <ClInclude Include="src\core\Room.h" />
     <ClInclude Include="src\core\Tile.h" />
+    <ClInclude Include="src\headers\Camera.h" />
     <ClInclude Include="src\rendering\renderer.h" />
     <ClInclude Include="src\rendering\UI.h" />
     <ClInclude Include="src\rendering\Window.h" />

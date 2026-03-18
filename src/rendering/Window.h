@@ -18,4 +18,5 @@ private:
 
     GLFWwindow* m_window;
 	UI m_ui;
+	Camera camera;
 };

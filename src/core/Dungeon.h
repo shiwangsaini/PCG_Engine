@@ -20,9 +20,9 @@ public:
         m_map.generate(10);
 	}
 
-    float m_tilesize = 5.0;
-    int m_width;
-    int m_height;
+    float m_tilesize = 10.0f;
+    int m_width = 0;
+    int m_height = 0;
     Map m_map = {m_width, m_height};
 
 private:

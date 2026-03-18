@@ -38,8 +38,12 @@ bool Window::init(const uint16_t width, const uint16_t height)
     }
 
 	m_ui.init(m_window);
+	camera = Camera(m_window, width, height);
 
 	Renderer renderer(m_window,width, height);
+    renderer.setMat4("u_Projection", camera.getProjection());
+
+
 	Dungeon dungeon(200, 200);
 
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);

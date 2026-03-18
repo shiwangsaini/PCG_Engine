@@ -2,7 +2,7 @@
 
 #include <glad/gl.h>
 #include <string>
-#include <glm.hpp>
+#include <core\Tile.h>
 
 /*
 	Shaders create and compile vertex and fragment shaders, and link them into a shader program.
@@ -19,7 +19,7 @@ public:
     void Bind() const;
     void Unbind() const;
 
-    void setUniformMat4(const std::string& name, glm::mat4& value);
+    void setUniformMat4(const std::string& name, const glm::mat4& value);
 	void setVec2(const std::string& name, const glm::vec2& value);
 	void setVec3(const std::string& name, const glm::vec3& value);
 	void setFloat(const std::string& name, float value);
@@ -28,9 +28,10 @@ public:
 
 	int getUniformLocation(const std::string& name) const;
 
-private:
 	unsigned int m_RendererID;
+private:
 
     unsigned int CompileShader(unsigned int type, const std::string& source);
     unsigned int CreateShader(const std::string& vertexShader, const std::string& fragmentShader);
 };
+

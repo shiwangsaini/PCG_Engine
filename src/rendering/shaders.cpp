@@ -21,7 +21,7 @@ void Shader::Unbind() const
 { glUseProgram(0); }
 
 // set uniform 1f takes in the name of the uniform and the value, and sets the uniform in the shader program.
-void Shader::setUniformMat4(const std::string& name, glm::mat4& value)
+void Shader::setUniformMat4(const std::string& name, const glm::mat4& value)
 {
     glUniformMatrix4fv(getUniformLocation(name), 1, GL_FALSE, glm::value_ptr(value)); // set the uniform value in the shader program
 }
@@ -53,6 +53,8 @@ int Shader::getUniformLocation(const std::string& name) const
     if (location == -1)
 		std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
 	else return location;
+
+
 }
 
 /*

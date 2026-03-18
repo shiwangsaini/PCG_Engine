@@ -2,14 +2,10 @@
 
 #include <vector>
 
-#include <glm.hpp>
-#include <gtc/matrix_transform.hpp>
-
 #include "shaders.h"
-
 #include "UI.h"
-
 #include "core/Dungeon.h"
+#include "headers/Camera.h"
 
 class Renderer
 {
@@ -20,7 +16,7 @@ public:
 	void render(Dungeon& dungeon);
 	void draw(Dungeon& dungeon);
 
-	glm::mat4 m_projection;
+	void setMat4(const std::string& name, const glm::mat4& value);
 
 private:
 	int m_width;
@@ -28,11 +24,12 @@ private:
 	float offsetX;
 	float offsetY;
 
-
     unsigned int vao;
 
     bool generate = false;
     bool reGenerate = false;
 
-    Shader shader;
+	std::vector<TileInstance> m_tileInstances;
+
+    Shader m_shader;
 };

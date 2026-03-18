@@ -2,21 +2,20 @@
 
 #include "core/Tile.h"
 
+int w = 100, h = 100; // dungeon width and height
 
 /*
 * Renderer class handles rendering of the dungeon. It sets up the shader, projection matrix, and vertex data for rendering tiles.
 */
 Renderer::Renderer(GLFWwindow* window,int width, int height) : m_width(width), m_height(height)
 {
-    m_projection = glm::ortho(0.0f, (float)m_width, 0.0f, (float)m_height);
 
     std::string vertex = "src/rendering/shaderFiles/vertex.shader";
     std::string fragment = "src/rendering/shaderFiles/fragment.shader";
 
-	shader.init(vertex, fragment);
+    m_shader.init(vertex, fragment);
 
-	shader.Bind();
-    shader.setUniformMat4("u_Projection", m_projection);
+    m_shader.Bind();
 
     ////buffer data
     float vertices[] = {
@@ -54,7 +53,18 @@ Renderer::Renderer(GLFWwindow* window,int width, int height) : m_width(width), m
 // unbind shader on destruction
 Renderer::~Renderer()
 {
-    shader.Unbind();
+    m_shader.Unbind();
+}
+
+float getDeltaTime()
+{
+    static float lastTime = 0.0f;
+
+    float currentTime = glfwGetTime();
+    float deltaTime = currentTime - lastTime;
+    lastTime = currentTime;
+
+    return deltaTime;
 }
 
 // render function iterates through the dungeon tiles and renders them based on their type (wall or floor).
@@ -66,29 +76,18 @@ void Renderer::render(Dungeon& dungeon)
     offsetX = (m_width - gridWidth) * 0.5f;
     offsetY = (m_height - gridHeight) * 0.5f;
 
-	shader.setFloat("u_TileSize", dungeon.m_tilesize);
-    shader.setVec2("u_Offset", glm::vec2(offsetX, offsetY));
+    m_shader.setFloat("u_TileSize", dungeon.m_tilesize);
+    //shader.setVec2("u_Offset", glm::vec2(offsetX, offsetY));
+    m_shader.setVec2("u_Offset", glm::vec2(0, 0));
 
 	draw(dungeon);
-
 }
 
 void Renderer::draw(Dungeon& dungeon)
 {
-    ImGui::SliderFloat("Tile Size", &dungeon.m_tilesize, 0.0f, 8.0f);
-    ImGui::SliderInt("Width", &dungeon.m_width, 10, 200);
-    ImGui::SliderInt("Height", &dungeon.m_height, 10, 200);
-    
+    ImGui::SliderFloat("Tile Size", &dungeon.m_tilesize, 5.0f, 20.0f);    
  
     ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / ImGui::GetIO().Framerate, ImGui::GetIO().Framerate);
-
-    int seed = 0;
-    ImGui::InputInt("Seed", &seed);
-
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    shader.Bind();
-    glBindVertexArray(vao);     // bind the vertex array object for rendering
 
     if (ImGui::Button("Generate Dungeon")) {
         if (generate)
@@ -96,10 +95,25 @@ void Renderer::draw(Dungeon& dungeon)
         else
             generate = true;
     }
-    if (ImGui::Button("Re-Generate Dungeon")) {
-        dungeon = Dungeon(150, 150);
+
+    ImGui::InputInt("Dungeon width", &w);
+    ImGui::InputInt("Dungeon height", &h);
+
+    if (ImGui::Button("Re-Generate Dungeon") && (w <= 400 && h <= 300)) {
+        dungeon = Dungeon(w, h);
     }
     
+
+    //int seed = 0;
+    //ImGui::InputInt("Seed", &seed);
+
+
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glBindVertexArray(vao);     // bind the vertex array object for rendering
+
+
+    glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
     for (int y = 0; y < dungeon.m_map.m_height && generate; y++)
     {
@@ -109,12 +123,20 @@ void Renderer::draw(Dungeon& dungeon)
 
             //std::cout << "Tile at (" << x << ", " << y << "): " << int(tile) << std::endl;
 
-			shader.setTileColor("u_TileCode", int(tile)); // set the tile color based on the tile type
+            m_shader.setTileColor("u_TileCode", int(tile)); // set the tile color based on the tile type
 
-			shader.setVec2("u_TilePos", glm::vec2(x, y));
+            m_shader.setVec2("u_TilePos", glm::vec2(x, y));
 
             glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);    // draw the tile using the index buffer
         }
     }
+
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+
+}
+
+void Renderer::setMat4(const std::string& name, const glm::mat4& value)
+{
+    m_shader.setUniformMat4(name, value);
 }
 
