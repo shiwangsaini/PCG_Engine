@@ -194,6 +194,10 @@
     <None Include="src\rendering\shaderFiles\fragment.shader" />
     <None Include="src\rendering\shaderFiles\vertex.shader" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="src\utils\assets\container.jpg" />
+    <Image Include="src\utils\assets\corridor.jpg" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

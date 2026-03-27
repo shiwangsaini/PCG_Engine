@@ -10,5 +10,5 @@ enum class Tile
 struct TileInstance
 {
 	glm::vec2 pos;
-	Tile type;
+	int type;
 };

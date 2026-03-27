@@ -4,6 +4,10 @@
 #include <fstream>
 #include <gtc/type_ptr.hpp>
 
+
+#define STB_IMAGE_IMPLEMENTATION
+#include "GLFW\stb_image.h"
+
 Shader::~Shader()
 {
     glDeleteProgram(m_RendererID);
@@ -12,6 +16,32 @@ Shader::~Shader()
 void Shader::init(const std::string& vertexShader, const std::string& fragmentShader)
 {
     m_RendererID = CreateShader(vertexShader, fragmentShader);
+}
+
+unsigned int Shader::createTexture(const char* texturePath)
+{
+	unsigned int textureID;
+	glGenTextures(1, &textureID);
+	glBindTexture(GL_TEXTURE_2D, textureID);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    int width, height, nrChannels;
+    unsigned char* data = stbi_load(texturePath, &width, &height, &nrChannels, 0);
+    if (data)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+    {
+        std::cout << "Failed to load texture" << std::endl;
+    }
+    stbi_image_free(data);
+	return textureID;
 }
 
 void Shader::Bind() const
@@ -41,6 +71,11 @@ void Shader::setFloat(const std::string& name, float value)
 	glUniform1f(getUniformLocation(name), value); // set the uniform value in the shader program
 }
 
+void Shader::setInt(const std::string& name, int value)
+{
+    glUniform1i(getUniformLocation(name), value);
+}
+
 void Shader::setTileColor(const std::string& name, int tileCode)
 {
     glUniform1i(getUniformLocation(name), tileCode);
@@ -53,8 +88,6 @@ int Shader::getUniformLocation(const std::string& name) const
     if (location == -1)
 		std::cout << "Warning : uniform '" << name << "' doesn't exist!" << std::endl;
 	else return location;
-
-
 }
 
 /*

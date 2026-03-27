@@ -155,4 +155,12 @@
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="src\utils\assets\container.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="src\utils\assets\corridor.jpg">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>

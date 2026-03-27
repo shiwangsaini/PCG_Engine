@@ -16,6 +16,7 @@ public:
     ~Shader();
 
 	void init(const std::string& vertexShader, const std::string& fragmentShader);
+	unsigned int createTexture(const char* texturePath);
     void Bind() const;
     void Unbind() const;
 
@@ -23,6 +24,7 @@ public:
 	void setVec2(const std::string& name, const glm::vec2& value);
 	void setVec3(const std::string& name, const glm::vec3& value);
 	void setFloat(const std::string& name, float value);
+	void setInt(const std::string& name, int value);
 
 	void setTileColor(const std::string& name, const int tileCode);
 

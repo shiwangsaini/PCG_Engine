@@ -1,6 +1,5 @@
 #include "UI.h"
 
-
 const void UI::init(GLFWwindow* window)
 {
     // Setup Dear ImGui context

@@ -13,7 +13,7 @@ Camera::~Camera()
 
 void Camera::updateProjection(float width, float height)
 {
-    m_projection = glm::ortho(0.0f, (float)width, 0.0f, (float)height);
+    m_projection = glm::ortho(-(float)width / 2, (float)width / 2, -(float)height / 2, (float)height / 2);
 }
 
 void Camera::cameraMove(float deltaTime)
@@ -32,5 +32,5 @@ void Camera::cameraMove(float deltaTime)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         m_position.x += velocity;
 
-    std::cout << m_position.x << " " << m_position.y << std::endl;
+   // std::cout << m_position.x << " " << m_position.y << std::endl;
 }
